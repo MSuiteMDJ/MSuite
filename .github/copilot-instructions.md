@@ -38,7 +38,7 @@ M-Suite is a monorepo containing three business applications for professional se
 **Templates** (`assets/templates/`): HTML letter templates for client documents
 **PM UI Components** (`apps/web/src/components-pm-ui/`): Reusable Practice Manager UI components
 
-Data Schema: See [schema.prisma](external/M-Practice-Manager/apps/api/prisma/schema.prisma)
+Data Schema: See [schema.prisma](../external/M-Practice-Manager/apps/api/prisma/schema.prisma)
 - Central models: `Practice`, `Client`, `User`, `Service`, `FileStorage`
 - Audit logging built-in via `@Audit()` decorator
 
@@ -98,7 +98,7 @@ pnpm -C external/M-Practice-Manager/apps/api build
 
 ## NestJS API Patterns (Practice Manager)
 
-Core modules in [apps/api/src/modules/](external/M-Practice-Manager/apps/api/src/modules/):
+Core modules in [apps/api/src/modules/](../external/M-Practice-Manager/apps/api/src/modules/):
 - **auth**: JWT strategy, GetUser decorator, role-based guards
 - **clients**: Client CRM main module
 - **companies-house**: Integration with UK company registry
@@ -134,13 +134,13 @@ Location depends on env: local filesystem in dev, S3/cloud in production.
 
 | Purpose | Location |
 |---------|----------|
-| Root scripts | [scripts/](scripts/) — `start-msuite.sh`, `restart-msuite.sh` |
-| Portal entry | [apps/portal/app/layout.tsx](apps/portal/app/layout.tsx) |
-| Practice schema | [external/M-Practice-Manager/apps/api/prisma/schema.prisma](external/M-Practice-Manager/apps/api/prisma/schema.prisma) |
-| Practice API boot | [external/M-Practice-Manager/apps/api/src/main.ts](external/M-Practice-Manager/apps/api/src/main.ts) |
-| Practice letter templates | [external/M-Practice-Manager/assets/templates/](external/M-Practice-Manager/assets/templates/) |
-| Customs frontend | [external/M-Customs-Manager/src/](external/M-Customs-Manager/src/) |
-| Customs backend | [external/M-Customs-Manager/backend/src/server.js](external/M-Customs-Manager/backend/src/server.js) |
+| Root scripts | [scripts/](../scripts/) — `start-msuite.sh`, `restart-msuite.sh` |
+| Portal entry | [apps/portal/app/layout.tsx](../apps/portal/app/layout.tsx) |
+| Practice schema | [external/M-Practice-Manager/apps/api/prisma/schema.prisma](../external/M-Practice-Manager/apps/api/prisma/schema.prisma) |
+| Practice API boot | [external/M-Practice-Manager/apps/api/src/main.ts](../external/M-Practice-Manager/apps/api/src/main.ts) |
+| Practice letter templates | [external/M-Practice-Manager/apps/api/src/modules/templates/](../external/M-Practice-Manager/apps/api/src/modules/templates/) |
+| Customs frontend | [external/M-Customs-Manager/src/](../external/M-Customs-Manager/src/) |
+| Customs backend | [external/M-Customs-Manager/backend/src/server.js](../external/M-Customs-Manager/backend/src/server.js) |
 
 ## Debugging Tips
 
@@ -153,7 +153,7 @@ Location depends on env: local filesystem in dev, S3/cloud in production.
 ## Node.js & Package Manager Versions
 
 - Node.js >= 18.0.0 required
-- pnpm 10.28.2 pinned in [package.json](package.json)
+- pnpm 10.28.2 pinned in [package.json](../package.json)
 - Use `pnpm` exclusively—avoid `npm` or `yarn` to prevent lock file conflicts
 
 ## Common Data Flows
@@ -166,7 +166,7 @@ Location depends on env: local filesystem in dev, S3/cloud in production.
 
 1. **New NestJS endpoint?** Create controller in module, add Prisma model if data needed, add integration test
 2. **New React component?** Follow existing file structure in respective app (`apps/web/`, `external/M-Customs-Manager/src/`)
-3. **Database change?** Modify [schema.prisma](external/M-Practice-Manager/apps/api/prisma/schema.prisma), run `pnpm db:migrate dev --name describe_change`, commit the migration file
+3. **Database change?** Modify [schema.prisma](../external/M-Practice-Manager/apps/api/prisma/schema.prisma), run `pnpm db:migrate dev --name describe_change`, commit the migration file
 4. **New service communication?** Add HTTP client call—prefer axios (already installed in both web apps)
 
 ---

@@ -15,6 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "M-Suite Portal",
   description: "Unified launcher for Practice + Customs apps.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_PORTAL_URL || "http://localhost:4000"),
   icons: {
     icon: "/M_Logo_Silver.png",
   },
